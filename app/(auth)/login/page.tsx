@@ -25,7 +25,14 @@ export default function LoginPage() {
     try {
       await login(formData.email, formData.password);
       toast.success('Đăng nhập thành công!');
-      router.push('/dashboard');
+      
+      // Check if user is admin and redirect accordingly
+      const user = useAuthStore.getState().user;
+      if (user?.role === 'admin') {
+        router.push('/admin/dashboard');
+      } else {
+        router.push('/dashboard');
+      }
     } catch (error: any) {
       toast.error(error.response?.data?.message || 'Đăng nhập thất bại');
     } finally {
