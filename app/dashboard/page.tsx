@@ -32,6 +32,7 @@ export default function DashboardPage() {
   useEffect(() => {
     if (!isHydrated) return;
     if (!isLoading && !isAuthenticated) {
+      toast.error('Vui lòng đăng nhập để xem dashboard');
       router.push('/login');
     }
   }, [isHydrated, isAuthenticated, isLoading, router]);

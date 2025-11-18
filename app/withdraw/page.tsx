@@ -100,6 +100,7 @@ export default function WithdrawPage() {
   useEffect(() => {
     if (!isHydrated) return;
     if (!isLoading && !isAuthenticated) {
+      toast.error('Vui lòng đăng nhập để thực hiện rút tiền');
       router.push('/login');
     }
   }, [isHydrated, isAuthenticated, isLoading, router]);

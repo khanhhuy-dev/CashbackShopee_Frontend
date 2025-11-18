@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/src/store/authStore';
 import { 
@@ -23,6 +23,16 @@ export default function ConvertLinkPage() {
   const [affiliateLink, setAffiliateLink] = useState('');
   const [productInfo, setProductInfo] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  // Bảo vệ route - chỉ cho phép truy cập khi đã đăng nhập
+  useEffect(() => {
+    if (!isHydrated) return; // Chờ hydrate xong
+    
+    if (!isAuthenticated) {
+      toast.error('Vui lòng đăng nhập để sử dụng tính năng này');
+      router.push('/login');
+    }
+  }, [isHydrated, isAuthenticated, router]);
 
   const handleConvertLink = async () => {
     // Cho phép tạo link ngay cả khi không có product link

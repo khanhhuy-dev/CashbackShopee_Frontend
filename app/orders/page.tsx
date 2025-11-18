@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useAuthStore } from '@/src/store/authStore';
 import api from '@/src/services/api';
 import toast from 'react-hot-toast';
 import { 
@@ -52,6 +53,7 @@ interface OrdersResponse {
 
 export default function OrdersPage() {
   const router = useRouter();
+  const { isAuthenticated, isHydrated } = useAuthStore();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -68,9 +70,21 @@ export default function OrdersPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [showFilters, setShowFilters] = useState(false);
 
+  // Bảo vệ route - chỉ cho phép truy cập khi đã đăng nhập
   useEffect(() => {
-    fetchOrders();
-  }, [currentPage, statusFilter, cashbackFilter]);
+    if (!isHydrated) return;
+    
+    if (!isAuthenticated) {
+      toast.error('Vui lòng đăng nhập để xem đơn hàng');
+      router.push('/login');
+    }
+  }, [isHydrated, isAuthenticated, router]);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchOrders();
+    }
+  }, [isAuthenticated, currentPage, statusFilter, cashbackFilter]);
 
   const fetchOrders = async () => {
     try {

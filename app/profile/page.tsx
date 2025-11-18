@@ -37,6 +37,7 @@ export default function ProfilePage() {
     if (!isHydrated) return;
     
     if (!isAuthenticated) {
+      toast.error('Vui lòng đăng nhập để xem hồ sơ');
       router.push('/login');
       return;
     }
