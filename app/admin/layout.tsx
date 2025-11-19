@@ -25,8 +25,25 @@ import { motion, AnimatePresence } from 'framer-motion';
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { isAuthenticated, user, isHydrated } = useAuthStore();
+  const { isAuthenticated, user, isHydrated, logout } = useAuthStore();
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.innerWidth < 768;
+      setIsMobile(mobile);
+      if (mobile) {
+        setSidebarOpen(false);
+      } else {
+        setSidebarOpen(true);
+      }
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     if (!isHydrated) return;
@@ -43,6 +60,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       return;
     }
   }, [isAuthenticated, user, isHydrated, router]);
+
+  // Close sidebar on route change on mobile
+  useEffect(() => {
+    if (isMobile) {
+      setSidebarOpen(false);
+    }
+  }, [pathname, isMobile]);
 
   if (!isHydrated || !isAuthenticated || user?.role !== 'admin') {
     return (
@@ -88,17 +112,31 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     },
   ];
 
+  const sidebarVariants = {
+    open: { width: 280, x: 0, transition: { type: "spring" as const, stiffness: 300, damping: 30 } },
+    closed: { width: isMobile ? 0 : 80, x: isMobile ? -280 : 0, transition: { type: "spring" as const, stiffness: 300, damping: 30 } }
+  };
+
   return (
-    <div className="min-h-screen bg-base-200 flex font-sans">
+    <div className="min-h-screen bg-base-200 flex font-sans relative">
+      {/* Mobile Overlay */}
+      {isMobile && sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40 backdrop-blur-sm"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
       <motion.aside
         initial={false}
-        animate={{ width: sidebarOpen ? 280 : 80 }}
-        className="bg-white border-r border-gray-200 h-screen sticky top-0 z-40 flex flex-col shadow-xl"
+        animate={sidebarOpen ? "open" : "closed"}
+        variants={sidebarVariants}
+        className={`bg-white border-r border-gray-200 h-screen sticky top-0 z-50 flex flex-col shadow-xl ${isMobile ? 'fixed left-0' : ''}`}
       >
         {/* Logo */}
-        <div className="h-20 flex items-center justify-center border-b border-gray-100 relative">
-          <div className="flex items-center gap-3 overflow-hidden px-6 w-full">
+        <div className="h-20 flex items-center justify-center border-b border-gray-100 relative px-4">
+          <div className="flex items-center gap-3 overflow-hidden w-full">
             <div className="w-10 h-10 min-w-[40px] bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
               <span className="text-xl">⚡</span>
             </div>
@@ -119,16 +157,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </AnimatePresence>
           </div>
 
-          <button
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-md hover:bg-gray-50 transition-colors z-50"
-          >
-            {sidebarOpen ? (
-              <ChevronLeft className="w-4 h-4 text-gray-600" />
-            ) : (
-              <ChevronRight className="w-4 h-4 text-gray-600" />
-            )}
-          </button>
+          {!isMobile && (
+            <button
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-md hover:bg-gray-50 transition-colors z-50"
+            >
+              {sidebarOpen ? (
+                <ChevronLeft className="w-4 h-4 text-gray-600" />
+              ) : (
+                <ChevronRight className="w-4 h-4 text-gray-600" />
+              )}
+            </button>
+          )}
         </div>
 
         {/* Menu */}
@@ -159,8 +199,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   )}
                 </AnimatePresence>
 
-                {!isActive && (
-                  <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl" />
+                {!isActive && !isMobile && !sidebarOpen && (
+                  <div className="absolute left-14 bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 whitespace-nowrap">
+                    {item.label}
+                  </div>
                 )}
               </Link>
             );
@@ -221,8 +263,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Topbar */}
-        <header className="h-20 bg-white/80 backdrop-blur-xl border-b border-gray-200 sticky top-0 z-30 px-8 flex items-center justify-between">
+        <header className="h-20 bg-white/80 backdrop-blur-xl border-b border-gray-200 sticky top-0 z-30 px-4 md:px-8 flex items-center justify-between">
           <div className="flex items-center gap-4">
+            {isMobile && (
+              <button
+                onClick={() => setSidebarOpen(true)}
+                className="p-2 hover:bg-gray-100 rounded-lg"
+              >
+                <Menu className="w-6 h-6 text-gray-600" />
+              </button>
+            )}
             <div className="hidden md:flex items-center bg-gray-100 rounded-full px-4 py-2 w-64">
               <Search className="w-4 h-4 text-gray-400 mr-2" />
               <input
@@ -239,7 +289,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
             </button>
 
-            <Link href="/dashboard" className="btn btn-ghost btn-sm gap-2 normal-case">
+            <Link href="/dashboard" className="btn btn-ghost btn-sm gap-2 normal-case hidden sm:flex">
               <User className="w-4 h-4" />
               Về trang User
             </Link>
@@ -247,7 +297,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 overflow-y-auto p-8">
+        <main className="flex-1 overflow-y-auto p-4 md:p-8">
           <div className="max-w-7xl mx-auto">
             {children}
           </div>

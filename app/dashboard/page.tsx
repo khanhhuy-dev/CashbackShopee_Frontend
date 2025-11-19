@@ -34,6 +34,7 @@ export default function DashboardPage() {
   const [stats, setStats] = useState<any>(null);
   const [orders, setOrders] = useState<any[]>([]);
   const [loadingStats, setLoadingStats] = useState(true);
+  const [showMobileSearch, setShowMobileSearch] = useState(false);
 
   useEffect(() => {
     if (!isHydrated) return;
@@ -120,9 +121,20 @@ export default function DashboardPage() {
                 <h1 className="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">CashBack Shopee</h1>
                 <p className="text-xs text-gray-500 font-medium">Dashboard</p>
               </div>
+              <div className="md:hidden">
+                <h1 className="text-lg font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">CashBack</h1>
+              </div>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 md:gap-4">
+              {/* Mobile Search Toggle */}
+              <button
+                className="md:hidden w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors"
+                onClick={() => setShowMobileSearch(!showMobileSearch)}
+              >
+                <Search className="w-5 h-5 text-gray-600" />
+              </button>
+
               <div className="hidden md:flex items-center bg-gray-100 rounded-full px-4 py-2">
                 <Search className="w-4 h-4 text-gray-400 mr-2" />
                 <input
@@ -137,7 +149,7 @@ export default function DashboardPage() {
                 <span className="absolute top-2 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
               </button>
 
-              <div className="dropdown dropdown-end pl-4 border-l border-gray-200">
+              <div className="dropdown dropdown-end pl-2 md:pl-4 border-l border-gray-200">
                 <div tabIndex={0} role="button" className="flex items-center gap-3 hover:bg-gray-50 p-2 rounded-xl transition-colors cursor-pointer">
                   <div className="text-right hidden sm:block">
                     <p className="text-sm font-bold text-gray-900">{user?.fullName}</p>
@@ -166,6 +178,26 @@ export default function DashboardPage() {
               </div>
             </div>
           </div>
+
+          {/* Mobile Search Bar */}
+          {showMobileSearch && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="md:hidden pb-4 overflow-hidden"
+            >
+              <div className="flex items-center bg-gray-100 rounded-full px-4 py-3">
+                <Search className="w-4 h-4 text-gray-400 mr-2" />
+                <input
+                  type="text"
+                  placeholder="Tìm kiếm..."
+                  className="bg-transparent border-none outline-none text-sm w-full"
+                  autoFocus
+                />
+              </div>
+            </motion.div>
+          )}
         </div>
       </header>
 
@@ -185,14 +217,14 @@ export default function DashboardPage() {
             <div className="flex gap-3">
               <button
                 onClick={() => router.push('/affiliate')}
-                className="btn btn-primary text-white gap-2 shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all"
+                className="btn btn-primary text-white gap-2 shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all flex-1 md:flex-none"
               >
                 <Plus className="w-5 h-5" />
                 Tạo Link Mới
               </button>
               <button
                 onClick={() => router.push('/withdraw')}
-                className="btn bg-white border-gray-200 hover:bg-gray-50 hover:border-gray-300 gap-2"
+                className="btn bg-white border-gray-200 hover:bg-gray-50 hover:border-gray-300 gap-2 flex-1 md:flex-none"
               >
                 <Wallet className="w-5 h-5 text-gray-600" />
                 Rút Tiền
@@ -275,7 +307,7 @@ export default function DashboardPage() {
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-6">
               {/* Affiliate Code Card */}
-              <motion.div variants={item} className="bg-gradient-to-r from-primary to-secondary rounded-3xl shadow-xl shadow-primary/20 p-8 text-white relative overflow-hidden">
+              <motion.div variants={item} className="bg-gradient-to-r from-primary to-secondary rounded-3xl shadow-xl shadow-primary/20 p-6 md:p-8 text-white relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
                 <div className="absolute bottom-0 left-0 w-40 h-40 bg-black/10 rounded-full -ml-10 -mb-10 blur-2xl"></div>
 
@@ -290,7 +322,7 @@ export default function DashboardPage() {
                     </p>
                   </div>
 
-                  <div className="bg-white/20 backdrop-blur-md rounded-2xl p-4 flex items-center gap-4 min-w-[280px]">
+                  <div className="bg-white/20 backdrop-blur-md rounded-2xl p-4 flex items-center gap-4 min-w-full md:min-w-[280px]">
                     <code className="text-2xl font-bold tracking-wider flex-1 text-center font-mono">
                       {user?.affiliateCode || 'LOADING'}
                     </code>

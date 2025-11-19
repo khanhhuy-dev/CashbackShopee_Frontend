@@ -129,7 +129,7 @@ export default function AdminDashboard() {
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Revenue */}
-        <motion.div variants={item} className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
+        <motion.div variants={item} className="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-green-50 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-4">
@@ -148,7 +148,7 @@ export default function AdminDashboard() {
         </motion.div>
 
         {/* Orders */}
-        <motion.div variants={item} className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
+        <motion.div variants={item} className="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-4">
@@ -167,7 +167,7 @@ export default function AdminDashboard() {
         </motion.div>
 
         {/* Users */}
-        <motion.div variants={item} className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
+        <motion.div variants={item} className="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-4">
@@ -186,7 +186,7 @@ export default function AdminDashboard() {
         </motion.div>
 
         {/* Pending Withdrawals */}
-        <motion.div variants={item} className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
+        <motion.div variants={item} className="bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-orange-50 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-4">
@@ -208,7 +208,7 @@ export default function AdminDashboard() {
       {/* Charts Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Revenue Chart */}
-        <motion.div variants={item} className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+        <motion.div variants={item} className="bg-white p-4 md:p-6 rounded-3xl shadow-sm border border-gray-100">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="text-lg font-bold text-gray-900">Doanh thu 30 ngày</h3>
@@ -273,7 +273,7 @@ export default function AdminDashboard() {
         </motion.div>
 
         {/* Orders Chart */}
-        <motion.div variants={item} className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+        <motion.div variants={item} className="bg-white p-4 md:p-6 rounded-3xl shadow-sm border border-gray-100">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="text-lg font-bold text-gray-900">Đơn hàng 7 ngày qua</h3>
@@ -320,7 +320,7 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Recent Orders Table */}
         <motion.div variants={item} className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
-          <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+          <div className="p-4 md:p-6 border-b border-gray-100 flex items-center justify-between">
             <h3 className="text-lg font-bold text-gray-900">Đơn hàng gần đây</h3>
             <button className="text-sm text-primary font-medium hover:underline">Xem tất cả</button>
           </div>
@@ -328,16 +328,16 @@ export default function AdminDashboard() {
             <table className="w-full">
               <thead className="bg-gray-50/50">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">User</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Giá trị</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Trạng thái</th>
+                  <th className="px-4 py-3 md:px-6 md:py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">User</th>
+                  <th className="px-4 py-3 md:px-6 md:py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Giá trị</th>
+                  <th className="px-4 py-3 md:px-6 md:py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Trạng thái</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {stats.recentOrders?.length > 0 ? (
                   stats.recentOrders.map((order) => (
                     <tr key={order._id} className="hover:bg-gray-50/50 transition-colors">
-                      <td className="px-6 py-4">
+                      <td className="px-4 py-3 md:px-6 md:py-4">
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-600">
                             {order.userId.fullName.charAt(0)}
@@ -348,11 +348,11 @@ export default function AdminDashboard() {
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 py-3 md:px-6 md:py-4">
                         <div className="text-sm font-medium text-gray-900">{formatCurrency(order.commission)}</div>
                         <div className="text-xs text-gray-500">Hoa hồng</div>
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 py-3 md:px-6 md:py-4">
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize
                           ${order.status === 'paid' ? 'bg-green-100 text-green-800' :
                             order.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
@@ -376,7 +376,7 @@ export default function AdminDashboard() {
 
         {/* Recent Withdrawals Table */}
         <motion.div variants={item} className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
-          <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+          <div className="p-4 md:p-6 border-b border-gray-100 flex items-center justify-between">
             <h3 className="text-lg font-bold text-gray-900">Rút tiền gần đây</h3>
             <button className="text-sm text-primary font-medium hover:underline">Xem tất cả</button>
           </div>
@@ -384,16 +384,16 @@ export default function AdminDashboard() {
             <table className="w-full">
               <thead className="bg-gray-50/50">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">User</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Số tiền</th>
-                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Trạng thái</th>
+                  <th className="px-4 py-3 md:px-6 md:py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">User</th>
+                  <th className="px-4 py-3 md:px-6 md:py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Số tiền</th>
+                  <th className="px-4 py-3 md:px-6 md:py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Trạng thái</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {stats.recentWithdrawals?.length > 0 ? (
                   stats.recentWithdrawals.map((withdrawal) => (
                     <tr key={withdrawal._id} className="hover:bg-gray-50/50 transition-colors">
-                      <td className="px-6 py-4">
+                      <td className="px-4 py-3 md:px-6 md:py-4">
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-600">
                             {withdrawal.userId.fullName.charAt(0)}
@@ -404,10 +404,10 @@ export default function AdminDashboard() {
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 py-3 md:px-6 md:py-4">
                         <div className="text-sm font-bold text-gray-900">{formatCurrency(withdrawal.amount)}</div>
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 py-3 md:px-6 md:py-4">
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize
                           ${withdrawal.status === 'approved' ? 'bg-green-100 text-green-800' :
                             withdrawal.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
