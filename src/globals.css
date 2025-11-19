@@ -5,12 +5,15 @@
 /* stylelint-disable-next-line at-rule-no-unknown */
 @tailwind utilities;
 
+/* Import Font directly if not using Next.js Font Optimization or @fontsource in _app */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
 * {
   box-sizing: border-box;
 }
 
 body {
-  @apply bg-base-100 text-base-content;
+  @apply bg-base-100 text-base-content font-sans antialiased;
 }
 
 /* Custom scrollbar */
@@ -24,12 +27,29 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #ccc;
   border-radius: 4px;
+  transition: background 0.3s;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #999;
+}
+
+/* Glassmorphism Utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
 }
 
 /* Loading animation */
@@ -50,6 +70,10 @@ body {
 /* Custom utilities */
 @layer utilities {
   .card-hover {
-    @apply transition-shadow hover:shadow-lg;
+    @apply transition-all duration-300 hover:shadow-soft hover:-translate-y-1;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
   }
 }

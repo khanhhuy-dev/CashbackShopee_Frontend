@@ -2,32 +2,54 @@
 
 import Link from 'next/link';
 import { ArrowRight, TrendingUp, Zap, Shield, Users, CheckCircle, Star, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1
+    }
+  }
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.5
+    }
+  }
+};
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
+    <div className="min-h-screen bg-base-200 font-sans overflow-x-hidden">
       {/* Navigation với glassmorphism */}
-      <nav className="sticky top-0 z-50 backdrop-blur-lg bg-white/80 shadow-lg border-b border-white/20">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center justify-between h-16">
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-lg">
-                <span className="text-2xl"></span>
+      <nav className="sticky top-0 z-50 glass-panel shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-lg text-white font-bold text-xl">
+                C
               </div>
-              <span className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              <span className="text-2xl font-bold text-gradient">
                 CashBack Shopee
               </span>
             </div>
-            <div className="flex gap-3">
-              <Link 
-                href="/login" 
-                className="px-6 py-2 rounded-full font-medium text-gray-700 hover:bg-gray-100 transition-all duration-300"
+            <div className="flex gap-4">
+              <Link
+                href="/login"
+                className="px-6 py-2.5 rounded-full font-medium text-gray-700 hover:bg-gray-100 transition-all duration-300"
               >
                 Đăng nhập
               </Link>
-              <Link 
-                href="/register" 
-                className="px-6 py-2 rounded-full font-medium bg-gradient-to-r from-primary to-secondary text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+              <Link
+                href="/register"
+                className="px-6 py-2.5 rounded-full font-medium bg-gradient-to-r from-primary to-secondary text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
               >
                 Đăng ký ngay
               </Link>
@@ -37,294 +59,291 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-20 px-4">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-secondary/20 rounded-full blur-3xl animate-pulse" style={{animationDelay: "1s"}}></div>
+      <section className="relative pt-20 pb-32 px-4 overflow-hidden">
+        {/* Background Elements */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-secondary/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary/10 to-secondary/10 border border-primary/20">
-                <Sparkles className="w-4 h-4 text-primary" />
-                <span className="text-sm font-medium text-gray-700">Kiếm tiền thông minh từ Shopee</span>
-              </div>
-              
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
-                <span className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 bg-clip-text text-transparent">
-                  Kiếm tiền từ
-                </span>
-                <br />
-                <span className="bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent">
-                  Affiliate Shopee
-                </span>
-              </h1>
-              
-              <p className="text-xl text-gray-600 leading-relaxed">
-                Chia sẻ sản phẩm Shopee yêu thích và nhận <span className="font-bold text-primary">tới 80% hoàn tiền</span> khi bạn bè mua hàng. Miễn phí, dễ dàng, hiệu quả!
-              </p>
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={containerVariants}
+              className="space-y-8"
+            >
+              <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-sm border border-gray-100">
+                <Sparkles className="w-4 h-4 text-secondary" />
+                <span className="text-sm font-medium text-gray-600">Nền tảng hoàn tiền số 1 Việt Nam</span>
+              </motion.div>
 
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link 
-                  href="/register" 
-                  className="group px-8 py-4 rounded-2xl font-semibold bg-gradient-to-r from-primary to-secondary text-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
+              <motion.h1 variants={itemVariants} className="text-5xl lg:text-7xl font-bold leading-tight tracking-tight text-dark">
+                Mua sắm thông minh
+                <br />
+                <span className="text-gradient">
+                  Hoàn tiền cực đỉnh
+                </span>
+              </motion.h1>
+
+              <motion.p variants={itemVariants} className="text-xl text-gray-500 leading-relaxed max-w-lg">
+                Nhận hoàn tiền lên đến <span className="font-bold text-primary">80%</span> khi mua sắm tại Shopee.
+                Chia sẻ link, kiếm thu nhập thụ động mỗi ngày.
+              </motion.p>
+
+              <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  href="/register"
+                  className="group px-8 py-4 rounded-2xl font-bold bg-gradient-to-r from-primary to-secondary text-white shadow-lg hover:shadow-primary/30 hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
                 >
-                  Bắt đầu miễn phí
+                  Bắt đầu ngay
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <Link 
-                  href="#how-it-works" 
-                  className="px-8 py-4 rounded-2xl font-semibold bg-white border-2 border-gray-200 text-gray-700 hover:border-primary hover:text-primary transition-all duration-300 flex items-center justify-center gap-2 shadow-lg"
+                <Link
+                  href="#how-it-works"
+                  className="px-8 py-4 rounded-2xl font-bold bg-white text-gray-700 hover:text-primary border border-gray-200 hover:border-primary/30 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center"
                 >
                   Tìm hiểu thêm
                 </Link>
-              </div>
+              </motion.div>
 
-              <div className="flex items-center gap-6 pt-4">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span className="text-sm text-gray-600">Miễn phí 100%</span>
+              <motion.div variants={itemVariants} className="flex items-center gap-8 pt-4 border-t border-gray-100">
+                <div className="flex -space-x-4">
+                  {[1, 2, 3, 4].map(i => (
+                    <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center overflow-hidden">
+                      <Users className="w-6 h-6 text-gray-400" />
+                    </div>
+                  ))}
                 </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span className="text-sm text-gray-600">Rút tiền nhanh</span>
+                <div>
+                  <div className="font-bold text-dark">50,000+</div>
+                  <div className="text-sm text-gray-500">Thành viên tin dùng</div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-5 h-5 text-green-500" />
-                  <span className="text-sm text-gray-600">An toàn</span>
-                </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div className="group col-span-2 p-6 rounded-3xl bg-gradient-to-br from-primary to-primary/80 text-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="text-4xl font-bold mb-1">50,000+</div>
-                    <div className="opacity-80">Người dùng</div>
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="relative"
+            >
+              <div className="relative z-10 grid grid-cols-2 gap-6">
+                <div className="col-span-2 glass-card p-8 rounded-3xl animate-float">
+                  <div className="flex justify-between items-start mb-6">
+                    <div>
+                      <p className="text-gray-500 text-sm mb-1">Tổng hoàn tiền đã trả</p>
+                      <h3 className="text-4xl font-bold text-dark">5.2 Tỷ+</h3>
+                    </div>
+                    <div className="p-3 bg-green-100 rounded-xl">
+                      <TrendingUp className="w-6 h-6 text-green-600" />
+                    </div>
                   </div>
-                  <Users className="w-12 h-12 opacity-50" />
+                  <div className="w-full bg-gray-100 rounded-full h-2 mb-2">
+                    <div className="bg-gradient-to-r from-primary to-secondary h-2 rounded-full w-[85%]"></div>
+                  </div>
+                  <p className="text-sm text-green-600 font-medium">+12.5% so với tháng trước</p>
+                </div>
+
+                <div className="glass-card p-6 rounded-3xl hover:scale-105 transition-transform duration-300">
+                  <div className="p-3 bg-blue-100 rounded-xl w-fit mb-4">
+                    <Zap className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <h4 className="font-bold text-lg mb-1">Rút tiền nhanh</h4>
+                  <p className="text-sm text-gray-500">Chỉ trong 24h làm việc</p>
+                </div>
+
+                <div className="glass-card p-6 rounded-3xl hover:scale-105 transition-transform duration-300">
+                  <div className="p-3 bg-orange-100 rounded-xl w-fit mb-4">
+                    <Star className="w-6 h-6 text-orange-600" />
+                  </div>
+                  <h4 className="font-bold text-lg mb-1">Hoa hồng cao</h4>
+                  <p className="text-sm text-gray-500">Lên đến 80% giá trị</p>
                 </div>
               </div>
 
-              <div className="group p-6 rounded-3xl bg-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 border border-gray-100">
-                <div className="text-3xl font-bold text-gray-900 mb-1">5 Tỷ+</div>
-                <div className="text-gray-600 text-sm">VND hoàn tiền</div>
-                <div className="mt-3 flex items-center gap-1 text-green-500">
-                  <TrendingUp className="w-4 h-4" />
-                  <span className="text-xs font-medium">+125%</span>
-                </div>
-              </div>
-
-              <div className="group p-6 rounded-3xl bg-gradient-to-br from-secondary to-secondary/80 text-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300">
-                <div className="flex items-center gap-2 mb-1">
-                  <Star className="w-5 h-5 fill-current" />
-                  <div className="text-3xl font-bold">4.9</div>
-                </div>
-                <div className="opacity-80 text-sm">Đánh giá</div>
-              </div>
-            </div>
+              {/* Decorative blob */}
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-br from-primary/20 to-secondary/20 rounded-full blur-3xl -z-10" />
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Features */}
-      <section className="py-20 px-4 bg-gradient-to-b from-white to-gray-50">
+      {/* Features Section */}
+      <section className="py-24 px-4 bg-white relative">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
-              Tại sao chọn chúng tôi?
-            </h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Nền tảng affiliate marketing hàng đầu Việt Nam
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <h2 className="text-4xl font-bold mb-6 text-dark">Tại sao chọn CashBack Shopee?</h2>
+            <p className="text-xl text-gray-500">
+              Chúng tôi mang đến giải pháp kiếm tiền online hiệu quả, an toàn và bền vững nhất cho bạn.
             </p>
           </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="group p-8 rounded-3xl bg-white shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
-                <TrendingUp className="w-7 h-7 text-white" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Hoàn tiền cao</h3>
-              <p className="text-gray-600 leading-relaxed">
-                Nhận tới <span className="font-bold text-primary">80% hoàn tiền</span> cho mỗi đơn hàng
-              </p>
-            </div>
 
-            <div className="group p-8 rounded-3xl bg-white shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary to-secondary/80 flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
-                <Zap className="w-7 h-7 text-white" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Rút tiền nhanh</h3>
-              <p className="text-gray-600 leading-relaxed">
-                Rút tiền chỉ trong <span className="font-bold text-secondary">1-2 ngày</span>
-              </p>
-            </div>
-
-            <div className="group p-8 rounded-3xl bg-white shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
-                <Shield className="w-7 h-7 text-white" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">An toàn</h3>
-              <p className="text-gray-600 leading-relaxed">
-                Mã hóa SSL 256-bit và xác thực 2 lớp
-              </p>
-            </div>
-
-            <div className="group p-8 rounded-3xl bg-white shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform">
-                <Users className="w-7 h-7 text-white" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Hỗ trợ 24/7</h3>
-              <p className="text-gray-600 leading-relaxed">
-                Đội ngũ chuyên nghiệp sẵn sàng hỗ trợ
-              </p>
-            </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              {
+                icon: <TrendingUp className="w-8 h-8 text-white" />,
+                title: "Hoàn tiền cực cao",
+                desc: "Nhận tới 80% hoa hồng từ mỗi đơn hàng thành công.",
+                color: "from-primary to-green-400"
+              },
+              {
+                icon: <Zap className="w-8 h-8 text-white" />,
+                title: "Thanh toán tốc độ",
+                desc: "Hệ thống xử lý rút tiền tự động 24/7, tiền về sau 5 phút.",
+                color: "from-secondary to-orange-400"
+              },
+              {
+                icon: <Shield className="w-8 h-8 text-white" />,
+                title: "An toàn tuyệt đối",
+                desc: "Bảo mật thông tin người dùng với chuẩn mã hóa SSL.",
+                color: "from-blue-500 to-cyan-400"
+              },
+              {
+                icon: <Users className="w-8 h-8 text-white" />,
+                title: "Hỗ trợ tận tâm",
+                desc: "Đội ngũ support chuyên nghiệp sẵn sàng giải đáp 24/7.",
+                color: "from-purple-500 to-pink-400"
+              }
+            ].map((feature, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+                className="group p-8 rounded-3xl bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
+              >
+                <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                  {feature.icon}
+                </div>
+                <h3 className="text-xl font-bold mb-3 text-dark">{feature.title}</h3>
+                <p className="text-gray-500 leading-relaxed">
+                  {feature.desc}
+                </p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* How it works */}
-      <section id="how-it-works" className="py-20 px-4 bg-gradient-to-br from-gray-900 to-gray-800 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-primary rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-secondary rounded-full blur-3xl"></div>
+      {/* How It Works */}
+      <section id="how-it-works" className="py-24 px-4 bg-dark text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-primary rounded-full blur-[100px]" />
+          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-secondary rounded-full blur-[100px]" />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4">Cách thức hoạt động</h2>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Chỉ 4 bước đơn giản để bắt đầu
-            </p>
+          <div className="text-center mb-20">
+            <h2 className="text-4xl font-bold mb-6">Quy trình đơn giản</h2>
+            <p className="text-xl text-gray-400">Kiếm tiền chỉ với 4 bước cơ bản</p>
           </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="p-8 rounded-3xl bg-white/10 backdrop-blur-lg border border-white/20 hover:bg-white/20 transition-all duration-300">
-              <div className="text-6xl mb-4"></div>
-              <div className="text-primary text-sm font-bold mb-2">01</div>
-              <h3 className="text-2xl font-bold mb-3">Đăng ký</h3>
-              <p className="text-gray-300">Tạo tài khoản miễn phí trong 2 phút</p>
-            </div>
 
-            <div className="p-8 rounded-3xl bg-white/10 backdrop-blur-lg border border-white/20 hover:bg-white/20 transition-all duration-300">
-              <div className="text-6xl mb-4"></div>
-              <div className="text-primary text-sm font-bold mb-2">02</div>
-              <h3 className="text-2xl font-bold mb-3">Chuyển đổi Link</h3>
-              <p className="text-gray-300">Dán link Shopee tạo affiliate link</p>
-            </div>
+          <div className="grid md:grid-cols-4 gap-8 relative">
+            {/* Connecting Line */}
+            <div className="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-gradient-to-r from-primary/20 via-white/20 to-secondary/20" />
 
-            <div className="p-8 rounded-3xl bg-white/10 backdrop-blur-lg border border-white/20 hover:bg-white/20 transition-all duration-300">
-              <div className="text-6xl mb-4"></div>
-              <div className="text-primary text-sm font-bold mb-2">03</div>
-              <h3 className="text-2xl font-bold mb-3">Chia sẻ</h3>
-              <p className="text-gray-300">Chia sẻ với bạn bè mạng xã hội</p>
-            </div>
-
-            <div className="p-8 rounded-3xl bg-white/10 backdrop-blur-lg border border-white/20 hover:bg-white/20 transition-all duration-300">
-              <div className="text-6xl mb-4"></div>
-              <div className="text-primary text-sm font-bold mb-2">04</div>
-              <h3 className="text-2xl font-bold mb-3">Kiếm tiền</h3>
-              <p className="text-gray-300">Nhận hoàn tiền khi có đơn hàng</p>
-            </div>
+            {[
+              { step: "01", title: "Đăng ký", desc: "Tạo tài khoản miễn phí chỉ trong 30s" },
+              { step: "02", title: "Lấy Link", desc: "Copy link sản phẩm Shopee bất kỳ" },
+              { step: "03", title: "Chia sẻ", desc: "Gửi cho bạn bè hoặc đăng lên MXH" },
+              { step: "04", title: "Nhận tiền", desc: "Nhận hoa hồng khi có người mua" }
+            ].map((item, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.2 }}
+                className="relative pt-8 text-center group"
+              >
+                <div className="w-8 h-8 bg-dark border-2 border-primary rounded-full absolute top-8 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 group-hover:scale-125 transition-transform duration-300" />
+                <div className="p-8 rounded-3xl bg-white/5 backdrop-blur-lg border border-white/10 hover:bg-white/10 transition-all duration-300">
+                  <div className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white/20 to-transparent mb-4 absolute top-4 right-6">
+                    {item.step}
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-white">{item.title}</h3>
+                  <p className="text-gray-400">{item.desc}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 px-4 bg-gradient-to-r from-primary via-secondary to-primary relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20 pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-64 h-64 bg-white rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-white rounded-full blur-3xl animate-pulse" style={{animationDelay: "1s"}}></div>
-        </div>
-
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-white">
-            Sẵn sàng kiếm tiền?
-          </h2>
-          <p className="text-xl mb-10 text-white/90 max-w-2xl mx-auto">
-            Tham gia cùng <span className="font-bold">50,000+</span> affiliate marketer
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
-              href="/register" 
-              className="group px-10 py-5 rounded-2xl font-bold bg-white text-primary shadow-2xl hover:shadow-3xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-3 text-lg"
-            >
-              Đăng ký miễn phí ngay
-              <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link 
-              href="/login" 
-              className="px-10 py-5 rounded-2xl font-bold bg-white/20 backdrop-blur-lg border-2 border-white text-white hover:bg-white/30 transition-all duration-300 flex items-center justify-center text-lg"
-            >
-              Đã có tài khoản
-            </Link>
-          </div>
-
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-8 text-white/80">
-            <div className="flex items-center gap-2">
-              <CheckCircle className="w-5 h-5" />
-              <span className="text-sm">Không cần phí</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle className="w-5 h-5" />
-              <span className="text-sm">Không cần vốn</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle className="w-5 h-5" />
-              <span className="text-sm">Rút tiền linh hoạt</span>
+      {/* CTA Section */}
+      <section className="py-24 px-4">
+        <div className="max-w-5xl mx-auto">
+          <div className="relative rounded-[3rem] overflow-hidden bg-gradient-to-r from-primary to-secondary p-12 lg:p-20 text-center shadow-2xl">
+            <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
+            <div className="relative z-10">
+              <h2 className="text-4xl lg:text-5xl font-bold text-white mb-8">
+                Sẵn sàng gia tăng thu nhập?
+              </h2>
+              <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto">
+                Tham gia cộng đồng 50,000+ thành viên đang kiếm tiền thụ động mỗi ngày cùng CashBack Shopee.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link
+                  href="/register"
+                  className="px-10 py-5 rounded-2xl font-bold bg-white text-primary shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2"
+                >
+                  Đăng ký miễn phí
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+                <Link
+                  href="/login"
+                  className="px-10 py-5 rounded-2xl font-bold bg-white/20 backdrop-blur-md border border-white/40 text-white hover:bg-white/30 transition-all duration-300"
+                >
+                  Đăng nhập
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-gray-300 py-12 px-4">
+      <footer className="bg-white border-t border-gray-100 pt-16 pb-8 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
-                  <span className="text-lg"></span>
+          <div className="grid md:grid-cols-4 gap-12 mb-12">
+            <div className="col-span-1 md:col-span-2">
+              <div className="flex items-center gap-2 mb-6">
+                <div className="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center text-white font-bold">
+                  C
                 </div>
-                <span className="text-xl font-bold text-white">CashBack</span>
+                <span className="text-xl font-bold text-dark">CashBack Shopee</span>
               </div>
-              <p className="text-sm text-gray-400">
-                Nền tảng affiliate marketing Shopee hàng đầu Việt Nam
+              <p className="text-gray-500 max-w-sm">
+                Nền tảng tiếp thị liên kết Shopee hàng đầu Việt Nam. Giúp bạn kiếm tiền online dễ dàng, an toàn và hiệu quả.
               </p>
             </div>
-            
+
             <div>
-              <h6 className="font-bold text-white mb-4">Công ty</h6>
-              <div className="space-y-2">
-                <a className="block text-sm hover:text-primary transition-colors cursor-pointer">Về chúng tôi</a>
-                <a className="block text-sm hover:text-primary transition-colors cursor-pointer">Liên hệ</a>
-                <a className="block text-sm hover:text-primary transition-colors cursor-pointer">Blog</a>
-              </div>
+              <h4 className="font-bold text-dark mb-6">Về chúng tôi</h4>
+              <ul className="space-y-4 text-gray-500">
+                <li><a href="#" className="hover:text-primary transition-colors">Giới thiệu</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Tuyển dụng</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Điều khoản</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Bảo mật</a></li>
+              </ul>
             </div>
-            
+
             <div>
-              <h6 className="font-bold text-white mb-4">Pháp lý</h6>
-              <div className="space-y-2">
-                <a className="block text-sm hover:text-primary transition-colors cursor-pointer">Điều khoản</a>
-                <a className="block text-sm hover:text-primary transition-colors cursor-pointer">Bảo mật</a>
-                <a className="block text-sm hover:text-primary transition-colors cursor-pointer">Hoàn tiền</a>
-              </div>
-            </div>
-            
-            <div>
-              <h6 className="font-bold text-white mb-4">Hỗ trợ</h6>
-              <div className="space-y-2">
-                <a className="block text-sm hover:text-primary transition-colors cursor-pointer">Trợ giúp</a>
-                <a className="block text-sm hover:text-primary transition-colors cursor-pointer">FAQ</a>
-                <a className="block text-sm hover:text-primary transition-colors cursor-pointer">Liên hệ</a>
-              </div>
+              <h4 className="font-bold text-dark mb-6">Hỗ trợ</h4>
+              <ul className="space-y-4 text-gray-500">
+                <li><a href="#" className="hover:text-primary transition-colors">Trung tâm trợ giúp</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Hướng dẫn</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Liên hệ</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Cộng đồng</a></li>
+              </ul>
             </div>
           </div>
-          
-          <div className="border-t border-gray-800 pt-8 text-center">
-            <p className="text-sm text-gray-400"> 2024 CashBack Shopee. All rights reserved.</p>
+
+          <div className="border-t border-gray-100 pt-8 text-center text-gray-400 text-sm">
+            <p>&copy; 2024 CashBack Shopee. All rights reserved.</p>
           </div>
         </div>
       </footer>

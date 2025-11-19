@@ -1,9 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { getDashboardStats, getChartData, DashboardStats, ChartDataPoint } from '@/services/adminApi';
-import StatsCard from '@/components/admin/StatsCard';
-import StatusBadge from '@/components/admin/StatusBadge';
+import { getDashboardStats, getChartData, DashboardStats, ChartDataPoint } from '@/src/services/adminApi';
 import { toast } from 'react-hot-toast';
 import {
   LineChart,
@@ -16,7 +14,24 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
+  AreaChart,
+  Area
 } from 'recharts';
+import {
+  Users,
+  ShoppingBag,
+  Wallet,
+  TrendingUp,
+  ArrowUpRight,
+  ArrowDownRight,
+  Clock,
+  CheckCircle,
+  XCircle,
+  RefreshCw,
+  DollarSign,
+  Package
+} from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
@@ -54,7 +69,10 @@ export default function AdminDashboard() {
   if (loading || !stats) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <span className="loading loading-spinner loading-lg text-primary"></span>
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-600 font-medium">Đang tải dữ liệu...</p>
+        </div>
       </div>
     );
   }
@@ -71,306 +89,346 @@ export default function AdminDashboard() {
     return date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
   };
 
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 }
+  };
+
   return (
-    <div className="space-y-6">
+    <motion.div
+      variants={container}
+      initial="hidden"
+      animate="show"
+      className="space-y-8"
+    >
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-base-content">📊 Dashboard</h1>
-          <p className="text-base-content/70 mt-1">Tổng quan hệ thống Cashback Shopee</p>
+          <h1 className="text-2xl font-bold text-gray-900">Dashboard Tổng Quan</h1>
+          <p className="text-gray-500">Chào mừng trở lại, đây là tình hình kinh doanh hôm nay.</p>
         </div>
-        <button className="btn btn-primary" onClick={fetchDashboardData}>
-          <span>🔄</span> Làm mới
+        <button
+          onClick={fetchDashboardData}
+          className="btn btn-primary text-white gap-2 shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all"
+        >
+          <RefreshCw className="w-4 h-4" />
+          Làm mới dữ liệu
         </button>
       </div>
 
-      {/* Stats Cards - Users */}
-      <div>
-        <h2 className="text-xl font-semibold mb-3 text-base-content">👥 Người dùng</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <StatsCard
-            title="Tổng Users"
-            value={stats.users.total.toLocaleString()}
-            subtitle="Tất cả người dùng"
-            icon="👥"
-            color="primary"
-          />
-          <StatsCard
-            title="Users Hoạt động"
-            value={stats.users.active.toLocaleString()}
-            subtitle={`${((stats.users.active / stats.users.total) * 100).toFixed(1)}% tổng số`}
-            icon="✅"
-            color="success"
-          />
-          <StatsCard
-            title="User Mới Hôm Nay"
-            value={stats.users.newToday.toLocaleString()}
-            subtitle="Đăng ký trong 24h"
-            icon="🆕"
-            color="info"
-          />
-        </div>
-      </div>
-
-      {/* Stats Cards - Orders */}
-      <div>
-        <h2 className="text-xl font-semibold mb-3 text-base-content">📦 Đơn hàng</h2>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <StatsCard
-            title="Tổng Orders"
-            value={stats.orders.total.toLocaleString()}
-            subtitle="Tất cả đơn hàng"
-            icon="📦"
-            color="primary"
-          />
-          <StatsCard
-            title="Đã Giao"
-            value={stats.orders.delivered.toLocaleString()}
-            subtitle={`${((stats.orders.delivered / stats.orders.total) * 100).toFixed(1)}%`}
-            icon="✅"
-            color="success"
-          />
-          <StatsCard
-            title="Chờ Xử Lý"
-            value={stats.orders.pending.toLocaleString()}
-            subtitle="Đang theo dõi"
-            icon="⏳"
-            color="warning"
-          />
-          <StatsCard
-            title="Tổng Doanh Thu"
-            value={formatCurrency(stats.orders.revenue)}
-            subtitle="Tổng giá trị đơn"
-            icon="💰"
-            color="success"
-          />
-        </div>
-      </div>
-
-      {/* Stats Cards - Withdrawals & Cashback */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Withdrawals */}
-        <div>
-          <h2 className="text-xl font-semibold mb-3 text-base-content">💸 Rút tiền</h2>
-          <div className="grid grid-cols-2 gap-4">
-            <StatsCard
-              title="Tổng Yêu Cầu"
-              value={stats.withdrawals.total.toLocaleString()}
-              subtitle={formatCurrency(stats.withdrawals.totalAmount)}
-              icon="📋"
-              color="primary"
-            />
-            <StatsCard
-              title="Chờ Duyệt"
-              value={stats.withdrawals.pending.toLocaleString()}
-              subtitle={formatCurrency(stats.withdrawals.pendingAmount)}
-              icon="⏳"
-              color="warning"
-            />
-            <StatsCard
-              title="Đã Duyệt"
-              value={stats.withdrawals.approved.toLocaleString()}
-              subtitle="Đã phê duyệt"
-              icon="✅"
-              color="info"
-            />
-            <StatsCard
-              title="Đã Chi Trả"
-              value={stats.withdrawals.paid.toLocaleString()}
-              subtitle="Hoàn tất"
-              icon="💰"
-              color="success"
-            />
+      {/* Stats Overview */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Revenue */}
+        <motion.div variants={item} className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-green-50 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
+          <div className="relative z-10">
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center group-hover:rotate-12 transition-transform">
+                <DollarSign className="w-6 h-6 text-green-600" />
+              </div>
+              <span className="text-xs font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full flex items-center gap-1">
+                <TrendingUp className="w-3 h-3" /> +12.5%
+              </span>
+            </div>
+            <p className="text-sm text-gray-500 font-medium mb-1">Tổng doanh thu</p>
+            <h3 className="text-2xl font-bold text-gray-900">
+              {formatCurrency(stats.orders.revenue)}
+            </h3>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Cashback */}
-        <div>
-          <h2 className="text-xl font-semibold mb-3 text-base-content">🎁 Cashback</h2>
-          <div className="grid grid-cols-1 gap-4">
-            <StatsCard
-              title="Tổng Cashback"
-              value={formatCurrency(stats.cashback.total)}
-              subtitle="Tổng hoàn tiền"
-              icon="💎"
-              color="primary"
-            />
-            <StatsCard
-              title="Chờ Xử Lý"
-              value={formatCurrency(stats.cashback.pending)}
-              subtitle="Đang chờ duyệt"
-              icon="⏳"
-              color="warning"
-            />
-            <StatsCard
-              title="Đã Duyệt"
-              value={formatCurrency(stats.cashback.approved)}
-              subtitle="Đã phê duyệt"
-              icon="✅"
-              color="success"
-            />
+        {/* Orders */}
+        <motion.div variants={item} className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
+          <div className="relative z-10">
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center group-hover:rotate-12 transition-transform">
+                <ShoppingBag className="w-6 h-6 text-blue-600" />
+              </div>
+              <span className="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full flex items-center gap-1">
+                <TrendingUp className="w-3 h-3" /> +5.2%
+              </span>
+            </div>
+            <p className="text-sm text-gray-500 font-medium mb-1">Tổng đơn hàng</p>
+            <h3 className="text-2xl font-bold text-gray-900">
+              {stats.orders.total.toLocaleString()}
+            </h3>
           </div>
-        </div>
+        </motion.div>
+
+        {/* Users */}
+        <motion.div variants={item} className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
+          <div className="relative z-10">
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 bg-purple-100 rounded-2xl flex items-center justify-center group-hover:rotate-12 transition-transform">
+                <Users className="w-6 h-6 text-purple-600" />
+              </div>
+              <span className="text-xs font-bold text-purple-600 bg-purple-50 px-3 py-1 rounded-full flex items-center gap-1">
+                <TrendingUp className="w-3 h-3" /> +8.1%
+              </span>
+            </div>
+            <p className="text-sm text-gray-500 font-medium mb-1">Tổng người dùng</p>
+            <h3 className="text-2xl font-bold text-gray-900">
+              {stats.users.total.toLocaleString()}
+            </h3>
+          </div>
+        </motion.div>
+
+        {/* Pending Withdrawals */}
+        <motion.div variants={item} className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-orange-50 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
+          <div className="relative z-10">
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center group-hover:rotate-12 transition-transform">
+                <Wallet className="w-6 h-6 text-orange-600" />
+              </div>
+              <span className="text-xs font-bold text-orange-600 bg-orange-50 px-3 py-1 rounded-full">
+                Cần xử lý
+              </span>
+            </div>
+            <p className="text-sm text-gray-500 font-medium mb-1">Yêu cầu rút tiền</p>
+            <h3 className="text-2xl font-bold text-gray-900">
+              {stats.withdrawals.pending.toLocaleString()}
+            </h3>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* Charts Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Revenue Chart */}
-        <div className="card bg-base-100 shadow-xl">
-          <div className="card-body">
-            <h2 className="card-title text-base-content">📈 Doanh thu 30 ngày</h2>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={revenueData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="date" tickFormatter={formatDate} />
-                <YAxis />
+        <motion.div variants={item} className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h3 className="text-lg font-bold text-gray-900">Doanh thu 30 ngày</h3>
+              <p className="text-sm text-gray-500">Biểu đồ thể hiện doanh thu và hoa hồng</p>
+            </div>
+          </div>
+          <div className="h-[300px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={revenueData}>
+                <defs>
+                  <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.1} />
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                  </linearGradient>
+                  <linearGradient id="colorCommission" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.1} />
+                    <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
+                <XAxis
+                  dataKey="date"
+                  tickFormatter={formatDate}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: '#9ca3af', fontSize: 12 }}
+                  dy={10}
+                />
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: '#9ca3af', fontSize: 12 }}
+                  dx={-10}
+                />
                 <Tooltip
+                  contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                   formatter={(value: number) => formatCurrency(value)}
                   labelFormatter={formatDate}
                 />
                 <Legend />
-                <Line
+                <Area
                   type="monotone"
                   dataKey="commission"
                   stroke="#10b981"
+                  strokeWidth={3}
+                  fillOpacity={1}
+                  fill="url(#colorRevenue)"
                   name="Hoa hồng"
-                  strokeWidth={2}
                 />
-                <Line
+                <Area
                   type="monotone"
                   dataKey="orderValue"
                   stroke="#3b82f6"
+                  strokeWidth={3}
+                  fillOpacity={1}
+                  fill="url(#colorCommission)"
                   name="Giá trị đơn"
-                  strokeWidth={2}
                 />
-              </LineChart>
+              </AreaChart>
             </ResponsiveContainer>
           </div>
-        </div>
+        </motion.div>
 
         {/* Orders Chart */}
-        <div className="card bg-base-100 shadow-xl">
-          <div className="card-body">
-            <h2 className="card-title text-base-content">📦 Đơn hàng 7 ngày</h2>
-            <ResponsiveContainer width="100%" height={300}>
+        <motion.div variants={item} className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h3 className="text-lg font-bold text-gray-900">Đơn hàng 7 ngày qua</h3>
+              <p className="text-sm text-gray-500">Số lượng đơn hàng theo ngày</p>
+            </div>
+          </div>
+          <div className="h-[300px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
               <BarChart data={ordersData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="date" tickFormatter={formatDate} />
-                <YAxis />
-                <Tooltip labelFormatter={formatDate} />
-                <Legend />
-                <Bar dataKey="count" fill="#8b5cf6" name="Số đơn hàng" />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
+                <XAxis
+                  dataKey="date"
+                  tickFormatter={formatDate}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: '#9ca3af', fontSize: 12 }}
+                  dy={10}
+                />
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: '#9ca3af', fontSize: 12 }}
+                  dx={-10}
+                />
+                <Tooltip
+                  cursor={{ fill: '#f3f4f6' }}
+                  contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                  labelFormatter={formatDate}
+                />
+                <Bar
+                  dataKey="count"
+                  fill="#8b5cf6"
+                  radius={[6, 6, 0, 0]}
+                  name="Số đơn hàng"
+                  barSize={40}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
-        </div>
-      </div>
-
-      {/* User Growth Chart */}
-      <div className="card bg-base-100 shadow-xl">
-        <div className="card-body">
-          <h2 className="card-title text-base-content">👥 Tăng trưởng người dùng (30 ngày)</h2>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={usersData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="date" tickFormatter={formatDate} />
-              <YAxis />
-              <Tooltip labelFormatter={formatDate} />
-              <Legend />
-              <Bar dataKey="count" fill="#06b6d4" name="Đăng ký mới" />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+        </motion.div>
       </div>
 
       {/* Recent Activity */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Recent Orders */}
-        <div className="card bg-base-100 shadow-xl">
-          <div className="card-body">
-            <h2 className="card-title text-base-content">📦 Đơn hàng gần đây</h2>
-            <div className="overflow-x-auto">
-              <table className="table table-zebra">
-                <thead>
-                  <tr>
-                    <th>User</th>
-                    <th>Mã đơn</th>
-                    <th>Giá trị</th>
-                    <th>Trạng thái</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {stats.recentOrders?.length > 0 ? (
-                    stats.recentOrders.map((order) => (
-                      <tr key={order._id}>
-                        <td>
-                          <div className="text-sm">
-                            <div className="font-semibold">{order.userId.fullName}</div>
-                            <div className="text-xs opacity-70">{order.userId.email}</div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {/* Recent Orders Table */}
+        <motion.div variants={item} className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+            <h3 className="text-lg font-bold text-gray-900">Đơn hàng gần đây</h3>
+            <button className="text-sm text-primary font-medium hover:underline">Xem tất cả</button>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-gray-50/50">
+                <tr>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">User</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Giá trị</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {stats.recentOrders?.length > 0 ? (
+                  stats.recentOrders.map((order) => (
+                    <tr key={order._id} className="hover:bg-gray-50/50 transition-colors">
+                      <td className="px-6 py-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-600">
+                            {order.userId.fullName.charAt(0)}
                           </div>
-                        </td>
-                        <td className="text-xs">{order.shopeeOrderId || 'Đang theo dõi'}</td>
-                        <td className="font-semibold">{formatCurrency(order.commission)}</td>
-                        <td>
-                          <StatusBadge status={order.status} size="sm" />
-                        </td>
-                      </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td colSpan={4} className="text-center text-base-content/50">
-                        Chưa có đơn hàng
+                          <div>
+                            <div className="font-medium text-gray-900 text-sm">{order.userId.fullName}</div>
+                            <div className="text-xs text-gray-500">{order.shopeeOrderId || 'Order ID'}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="text-sm font-medium text-gray-900">{formatCurrency(order.commission)}</div>
+                        <div className="text-xs text-gray-500">Hoa hồng</div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize
+                          ${order.status === 'paid' ? 'bg-green-100 text-green-800' :
+                            order.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                              'bg-red-100 text-red-800'}`}>
+                          {order.status}
+                        </span>
                       </td>
                     </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={3} className="px-6 py-8 text-center text-gray-500">
+                      Chưa có đơn hàng nào
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Recent Withdrawals */}
-        <div className="card bg-base-100 shadow-xl">
-          <div className="card-body">
-            <h2 className="card-title text-base-content">💸 Rút tiền gần đây</h2>
-            <div className="overflow-x-auto">
-              <table className="table table-zebra">
-                <thead>
-                  <tr>
-                    <th>User</th>
-                    <th>Số tiền</th>
-                    <th>Trạng thái</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {stats.recentWithdrawals?.length > 0 ? (
-                    stats.recentWithdrawals.map((withdrawal) => (
-                      <tr key={withdrawal._id}>
-                        <td>
-                          <div className="text-sm">
-                            <div className="font-semibold">{withdrawal.userId.fullName}</div>
-                            <div className="text-xs opacity-70">{withdrawal.userId.email}</div>
+        {/* Recent Withdrawals Table */}
+        <motion.div variants={item} className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+            <h3 className="text-lg font-bold text-gray-900">Rút tiền gần đây</h3>
+            <button className="text-sm text-primary font-medium hover:underline">Xem tất cả</button>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-gray-50/50">
+                <tr>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">User</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Số tiền</th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {stats.recentWithdrawals?.length > 0 ? (
+                  stats.recentWithdrawals.map((withdrawal) => (
+                    <tr key={withdrawal._id} className="hover:bg-gray-50/50 transition-colors">
+                      <td className="px-6 py-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-600">
+                            {withdrawal.userId.fullName.charAt(0)}
                           </div>
-                        </td>
-                        <td className="font-semibold">{formatCurrency(withdrawal.amount)}</td>
-                        <td>
-                          <StatusBadge status={withdrawal.status} size="sm" />
-                        </td>
-                      </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td colSpan={3} className="text-center text-base-content/50">
-                        Chưa có yêu cầu rút tiền
+                          <div>
+                            <div className="font-medium text-gray-900 text-sm">{withdrawal.userId.fullName}</div>
+                            <div className="text-xs text-gray-500">{withdrawal.userId.email}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="text-sm font-bold text-gray-900">{formatCurrency(withdrawal.amount)}</div>
+                      </td>
+                      <td className="px-6 py-4">
+                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize
+                          ${withdrawal.status === 'approved' ? 'bg-green-100 text-green-800' :
+                            withdrawal.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                              'bg-red-100 text-red-800'}`}>
+                          {withdrawal.status}
+                        </span>
                       </td>
                     </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={3} className="px-6 py-8 text-center text-gray-500">
+                      Chưa có yêu cầu rút tiền
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
-        </div>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }
