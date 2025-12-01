@@ -2,6 +2,10 @@
 
 This is the frontend application for the Cashback Shopee Affiliate system, built with **Next.js 14** and **TypeScript**
 
+## You can experience this project by access : https://cashback-shopee-frontend.vercel.app   
+   By Email : user01@gmail.com 
+   Password : Huy12345@
+
 ## 🚀 Tech Stack
 
 - **Framework:** Next.js 14 
@@ -22,3 +26,8 @@ This is the frontend application for the Cashback Shopee Affiliate system, built
 ## 📝 License
 
 This project is one of my ideal for Learning NEXT.js
+
+
+https://cashback-shopee-frontend.vercel.app/
+Email : user01@gmail.com
+Password : Huy12345@
